@@ -1,0 +1,11 @@
+{
+  "name": "labelis-jordi",
+  "owner": { "name": "Software Llevant" },
+  "plugins": [
+    {
+      "name": "labelis-jordi",
+      "source": "./plugins/labelis-jordi",
+      "description": "Panel de presupuestos de Labelis: sigue cada presupuesto con el ERP y Gmail, propone el correo que toca y lo envía cuando lo apruebas."
+    }
+  ]
+}

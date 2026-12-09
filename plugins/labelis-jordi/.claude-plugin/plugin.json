@@ -1,0 +1,6 @@
+{
+  "name": "labelis-jordi",
+  "version": "1.0.0",
+  "description": "Panel de presupuestos de Labelis: crea en tu cuenta de Claude un panel que sigue cada presupuesto con tu ERP y tu Gmail, te propone el correo que toca y lo envía cuando tú lo apruebas.",
+  "author": { "name": "Software Llevant" }
+}

@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+const path = require('path');
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1360, height: 900 } });
+  const errs = [];
+  p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
+  await p.goto('file://' + path.join(__dirname, 'sim.html'));
+  await p.waitForSelector('.tk', { timeout: 15000 });
+  await p.waitForTimeout(1500);
+  const cols = await p.$$eval('.col', cs => cs.map(c => c.querySelector('h2').textContent.trim() + ' :: ' + [...c.querySelectorAll('.tk')].map(t => t.querySelector('.r1 span').textContent + ' [' + t.className.replace('tk', '').trim() + '] ' + t.querySelectorAll('.n')[1].textContent + ' {' + [...t.querySelectorAll('.tag')].map(x => x.textContent).join(',') + '}').join(' | ')));
+  console.log(cols.join('\n'));
+  console.log('CAB', await p.$eval('#cab', e => e.innerText.replace(/\n+/g, ' / ')));
+  console.log('AVISOS', await p.$eval('#avisos', e => e.innerText));
+  console.log('SUELTOS', await p.$eval('#sueltos', e => e.innerText.replace(/\n+/g, ' / ')));
+  console.log('HECHOS', await p.$eval('#hechos', e => e.innerText.replace(/\n+/g, ' / ')));
+  await p.screenshot({ path: '/tmp/panel-1.png', fullPage: true });
+  console.log('ERRORES', JSON.stringify(errs.filter(e => !/fonts\.g|ERR_|Failed to load resource/.test(e))));
+  await b.close();
+})();

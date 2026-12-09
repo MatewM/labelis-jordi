@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de presupuestos</title>
+<meta name="claude:search" content="Panel de seguimiento de presupuestos de una imprenta. Cada presupuesto es una tarjeta que avanza por cinco etapas, de pedir precio a pasarlo a producción; al abrirla se ven sus correos y una respuesta ya redactada, que se revisa y se envía con un botón. Tablero tipo kanban con cabecera azul y avisos en naranja y rojo.">
+<meta name="panel-version" content="__VERSION__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<header class="band" id="cab"></header>
+<main class="band">
+  <div id="avisos" aria-live="polite"></div>
+  <div class="tools">
+    <input type="search" id="q" aria-label="Buscar" placeholder="Buscar cliente, PED o trabajo" autocomplete="off">
+    <button class="chip" data-a="solo" aria-pressed="false">Solo lo que me toca</button>
+    <button id="b-revisar" data-a="revisar" disabled>Revisar ahora</button>
+    <button id="b-lista" data-a="lista" hidden>Descargar lista</button>
+    <button data-a="ajustes">Ajustes</button>
+  </div>
+  <div class="rail" id="rail"></div>
+  <section class="sheet" id="hoja" hidden aria-label="Presupuesto abierto">
+    <div id="h-cab"></div>
+    <div id="h-hecho"></div>
+    <div class="two">
+      <div class="lado"><div class="pane" id="h-correo"></div><div class="pane" id="h-precios"></div></div>
+      <div class="pane" id="h-prop"></div>
+    </div>
+    <div id="h-log"></div>
+  </section>
+  <section id="sueltos"></section>
+  <section id="hechos"></section>
+</main>
+<footer class="band">El panel no envía nada ni cambia el ERP sin que pulses «Enviar». Los presupuestos se crean en el ERP y aparecen aquí solos.</footer>
+<dialog id="dlg" aria-label="Ajustes"></dialog>
+<script>
+__JS__
+</script>
+</body>
+</html>
