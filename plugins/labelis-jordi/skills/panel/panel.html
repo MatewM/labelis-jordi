@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panel de presupuestos</title>
 <meta name="claude:search" content="Panel de seguimiento de presupuestos de una imprenta. Cada presupuesto es una tarjeta que avanza por cinco etapas, de pedir precio a pasarlo a producción; al abrirla se ven sus correos y una respuesta ya redactada, que se revisa y se envía con un botón. Tablero tipo kanban con cabecera azul y avisos en naranja y rojo.">
-<meta name="panel-version" content="1.0.0">
+<meta name="panel-version" content="1.0.1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -598,7 +598,7 @@ WHERE ${donde} ORDER BY e."createdAt" DESC`;
 
   /* ---------- ERP: PDF ---------- */
   async function pdf(tipo, pto, conCliente) {
-    const p = tipo === 'proveedor' ? await erp('get_supplier_order_pdf', { estimationNumber: pto, includeClient: !!conCliente, showPrices: false }, true) : await erp('get_estimation_pdf', { estimationNumber: pto }, true);
+    const p = tipo === 'proveedor' ? await erp('get_supplier_order_pdf', { estimationNumber: pto, includeClient: !!conCliente, showPrices: false, format: 'base64' }, true) : await erp('get_estimation_pdf', { estimationNumber: pto, format: 'base64' }, true);
     const r = { url: null, b64: null, nombre: null };
     const mira = v => {
       if (typeof v === 'string') {

@@ -92,7 +92,7 @@ WHERE ${donde} ORDER BY e."createdAt" DESC`;
 
   /* ---------- ERP: PDF ---------- */
   async function pdf(tipo, pto, conCliente) {
-    const p = tipo === 'proveedor' ? await erp('get_supplier_order_pdf', { estimationNumber: pto, includeClient: !!conCliente, showPrices: false }, true) : await erp('get_estimation_pdf', { estimationNumber: pto }, true);
+    const p = tipo === 'proveedor' ? await erp('get_supplier_order_pdf', { estimationNumber: pto, includeClient: !!conCliente, showPrices: false, format: 'base64' }, true) : await erp('get_estimation_pdf', { estimationNumber: pto, format: 'base64' }, true);
     const r = { url: null, b64: null, nombre: null };
     const mira = v => {
       if (typeof v === 'string') {
