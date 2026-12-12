@@ -1,4 +1,6 @@
-# labelis-jordi · panel de presupuestos de Labelis
+# panel-jordi · panel de presupuestos de Labelis
+
+> **Dónde vive** (Mateu, 12-dic-2026): se mantiene en `SoftwareLlevant/labelis-agents`, carpeta `panel-jordi/`. El repo `MatewM/labelis-jordi` (privado) es solo una copia de esta carpeta, la que ve Jordi y desde donde se sincroniza su plugin: no se edita allí. Las rutas de este documento son relativas a esta carpeta. Las reglas del panel (`plugins/labelis-jordi/skills/panel/reglas/`) son el subconjunto de los documentos de la raíz del repo que usa Jordi: si una regla cambia allí, se cambia aquí en el mismo commit.
 
 Plugin de Claude para Jordi. Al escribir `/panel`, Claude crea en **su** cuenta un artefacto, «Panel de presupuestos», que trabaja con **sus** conectores (el ERP de Labelis y su Gmail). No lee ningún otro repositorio ni el Drive de nadie.
 
@@ -22,7 +24,7 @@ Plugin de Claude para Jordi. Al escribir `/panel`, Claude crea en **su** cuenta 
 
 ## Instalar (el cliente)
 
-1. En Claude: Customize › Plugins › Add marketplace, con la dirección de este repositorio (privado: hace falta conectar GitHub y dar acceso a la Claude GitHub App) o subiendo el `.zip` del plugin. Dejar marcado «Sync automatically».
+1. En Claude: Customize › Plugins › Add marketplace, con `MatewM/labelis-jordi` (privado: Jordi necesita acceso a ese repo, solo a ese, y la Claude GitHub App). Dejar marcado «Sync automatically». No se instala desde `labelis-agents`: GitHub da acceso al repo entero y Jordi vería todos los documentos.
 2. Tener conectados el ERP de Labelis y Gmail (Ajustes › Conectores).
 3. Escribir `/panel` en un chat y abrir el enlace. La primera vez Claude pide permiso para que el panel use el ERP, Gmail y a Claude.
 
@@ -33,7 +35,7 @@ Plugin de Claude para Jordi. Al escribir `/panel`, Claude crea en **su** cuenta 
 | Una regla de presupuestos o del estilo de los correos | `plugins/labelis-jordi/skills/panel/reglas/*.md` | `node build.mjs` |
 | Cómo se comporta o se ve el panel | `src/` | `node build.mjs` |
 
-Antes de subir: sube la versión en `plugins/labelis-jordi/.claude-plugin/plugin.json` (el panel de Jordi solo se vuelve a publicar si la versión cambia), `node build.mjs`, pasa las pruebas y haz el commit con `panel.html` incluido. A Jordi le llega cuando el plugin se sincroniza y escribe `/panel` otra vez.
+Antes de subir: sube la versión en `plugins/labelis-jordi/.claude-plugin/plugin.json` (el panel de Jordi solo se vuelve a publicar si la versión cambia), `node build.mjs`, pasa las pruebas y haz el commit (con `panel.html` incluido) y el push en `labelis-agents`. Después, `bash panel-jordi/publicar.sh`: copia la carpeta a `MatewM/labelis-jordi`. Sin ese paso a Jordi no le llega nada. Le llega cuando su plugin se sincroniza y escribe `/panel` otra vez.
 
 ## Estructura
 
@@ -50,6 +52,7 @@ src/                                      el código del panel
   motor.js                                revisar, proponer, enviar y dejar el ERP al día
   ui.js · panel.css · panel.tmpl.html     la pantalla
 build.mjs                                 monta panel.html
+publicar.sh                               copia esta carpeta a MatewM/labelis-jordi (lo que ve Jordi)
 pruebas/                                  simulador y pruebas
 ```
 
